@@ -1,0 +1,69 @@
+{
+  "name": "squid-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "abis": "node scripts/export-abis.mjs",
+    "local:env": "node scripts/local-env.mjs",
+    "audit:server": "node scripts/audit-guard.mjs",
+    "test:gate": "node --test scripts/gate.test.mjs",
+    "test:amount": "node --test scripts/amount.test.mjs",
+    "test:applications": "node --test scripts/applications.test.mjs",
+    "applications": "node scripts/applications-local.mjs",
+    "cf:build": "node scripts/cf-build.mjs",
+    "cf:preview": "node scripts/cf-build.mjs && opennextjs-cloudflare preview",
+    "cf:deploy": "node scripts/cf-build.mjs && opennextjs-cloudflare deploy",
+    "cf:deploy:test": "node scripts/cf-build.mjs --site test && opennextjs-cloudflare deploy --env test"
+  },
+  "dependencies": {
+    "@nadohq/client": "0.68.0",
+    "@safe-global/safe-apps-sdk": "9.1.0",
+    "@tanstack/react-query": "5.105.0",
+    "@wagmi/connectors": "6.2.0",
+    "@wagmi/core": "2.22.1",
+    "bignumber.js": "11.1.1",
+    "next": "15.5.29",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "three": "0.171.0",
+    "viem": "2.52.0",
+    "wagmi": "2.19.5"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.16",
+    "@types/node": "22.20.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.171.0",
+    "typescript": "5.9.3",
+    "wrangler": "4.157.0"
+  },
+  "overrides": {
+    "@nadohq/shared": "0.68.0",
+    "@nadohq/otc-client": "0.68.0",
+    "@nadohq/engine-client": "0.68.0",
+    "@nadohq/mobile-client": "0.68.0",
+    "@nadohq/nuanze-client": "0.68.0",
+    "@nadohq/indexer-client": "0.68.0",
+    "@nadohq/trigger-client": "0.68.0",
+    "axios": "1.22.0",
+    "cross-spawn": "7.1.2",
+    "@node-minify/core": {
+      "glob": "10.5.0"
+    },
+    "postcss": "8.5.35",
+    "terser": "5.51.4",
+    "ws@^8.0.0": "8.23.3"
+  },
+  "allowScripts": {
+    "bufferutil": false,
+    "esbuild": false,
+    "keccak": false,
+    "utf-8-validate": false,
+    "workerd": false
+  }
+}

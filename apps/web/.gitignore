@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+
+# Cloudflare build output and local worker secrets
+.open-next/
+.wrangler/
+.dev.vars*
+
+# Public build settings for the live site: committed on purpose.
+!.env.production

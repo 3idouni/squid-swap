@@ -1,0 +1,11 @@
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+# env / secrets
+.env
+.env.*
+*.key
+# OS / editor
+.DS_Store
+Thumbs.db

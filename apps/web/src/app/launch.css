@@ -1,0 +1,140 @@
+/* Launchpad pages (LAUNCHPAD.md). Night theme only. */
+.badge-ok { color: var(--ok); border-color: currentColor; }
+.launch-search { flex: 1 1 200px; max-width: 280px; width: auto; }
+.launch-sort { width: auto; }
+.launch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.launch-card { padding: 12px; color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 12px; }
+.launch-card:hover { text-decoration: none; }
+.launch-grid .launch-card { margin-top: 0; }
+.launch-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.launch-card-body .kv { width: 100%; gap: 4px 8px; }
+.launch-card-body .kv dd { white-space: nowrap; }
+.launch-card-name { display: flex; align-items: baseline; gap: 8px; max-width: 100%; }
+.launch-card-name strong { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.launch-back { display: inline-block; margin: 0 0 14px; text-decoration: none; }
+
+.launch-hero { display: flex; gap: 20px; align-items: center; }
+.launch-hero .captain-art { width: 168px; flex: none; }
+.launch-hero-text { flex: 1; min-width: 0; }
+.launch-hero h1 { font-size: 34px; margin: 0; overflow-wrap: anywhere; }
+.launch-hero p { margin: 6px 0 14px; }
+.launch-note { margin-top: 16px; }
+.launch-body { margin-top: 18px; }
+.launch-body .stack > .kv { margin-top: 14px; }
+.launch-facts dd { overflow-wrap: anywhere; }
+
+.launch-tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+.launch-tier { display: flex; flex-direction: column; gap: 2px; }
+.launch-tier strong { margin-top: 6px; }
+:is(.launch-card, .launch-hero, .launch-tier, .launch-previews, .launch-body) .captain-art {
+  --rank: var(--lav); border-color: rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 50% 38%, #2a2440, #14111d 74%);
+}
+.launch-body .captain-rank { color: var(--text); }
+.launch-body .captain .btn { white-space: normal; }
+.art-wait {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 5px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; text-align: center;
+  background: rgba(11, 10, 15, 0.8); color: var(--text);
+}
+.art-wait .spin { width: 11px; height: 11px; vertical-align: -1px; margin-right: 4px; }
+
+.launch-form > * + * { margin-top: 14px; }
+.launch-form h2 { margin-top: 30px; margin-bottom: 0; }
+.launch-form h2:first-child { margin-top: 0; }
+.launch-form p { margin-bottom: 0; }
+.launch-form .input, .launch-tier-rows .input { width: 100%; }
+.launch-field { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+.launch-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.launch-tier-rows { display: grid; grid-template-columns: auto 1fr 1fr 34px; gap: 8px 10px; align-items: center; }
+.launch-tier-rows .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.launch-previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.launch-previews figure { margin: 0; }
+.launch-previews figcaption { margin-top: 4px; font-size: 12px; }
+.launch-form .details ul { padding-left: 18px; margin: 0 0 10px; }
+.launch-form code { overflow-wrap: anywhere; }
+.launch-points { padding-left: 18px; margin: 14px 0; }
+.launch-points li { margin-bottom: 6px; }
+.launch-agree { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; cursor: var(--cursor-click); }
+.launch-agree input { width: 18px; height: 18px; margin: 0; accent-color: var(--lav-strong); flex: none; }
+.launch-summary .notice { margin-bottom: 12px; }
+/* The column stretches, so the summary can stay in view next to the long form. */
+@media (min-width: 901px) { .launch-form + div { align-self: stretch; } .launch-summary { position: sticky; top: 84px; } }
+
+@media (max-width: 640px) {
+  .launch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .launch-card { padding: 9px; }
+  .launch-card-name { flex-direction: column; gap: 0; }
+  .launch-card-name strong { font-size: 15px; max-width: 100%; }
+  .launch-search { max-width: none; flex: 1 1 150px; min-width: 0; }
+  .filters:has(.launch-search) .spacer { display: none; }
+  .filters:has(.launch-search) { gap: 10px; }
+  .filters:has(.launch-search) .chips { width: 100%; }
+  .launch-hero { align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+  .launch-hero .captain-art { width: 84px; }
+  .launch-hero-text { display: contents; }
+  .launch-hero-text > .row { flex: 1; min-width: 0; align-content: center; min-height: 84px; }
+  .launch-hero-text > p { width: 100%; margin: 0; }
+  .launch-hero-text > .stats { width: 100%; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+  .launch-hero .stat { padding: 9px 10px; }
+  .launch-hero .stat-label { font-size: 11.5px; line-height: 1.25; min-height: 2.5em; }
+  .launch-hero .stat-value { font-size: 14px; white-space: nowrap; }
+  .launch-tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .launch-body .captains { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .launch-body .captain { padding: 8px; }
+  .launch-body .captain .btn { width: 100%; }
+  .launch-body .captain-rank { font-size: 13px; }
+  .launch-body .captain-id { font-size: 11px; }
+  .launch-hero h1 { font-size: 24px; }
+  .launch-two { grid-template-columns: 1fr; }
+}
+
+/* Eight menu items (with Launchpad) need more room than the seven the pill
+   menu was sized for. */
+.nav:has(> :nth-child(8)) .nav-link { padding: 7px 11px; }
+@media (min-width: 901px) and (max-width: 1280px) {
+  .header:has(.nav > :nth-child(8)) :is(.brand .badge, .net-label) { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  .nav:has(> :nth-child(8)) { gap: 0; }
+  .nav:has(> :nth-child(8)) .nav-link { padding: 7px 8px; font-size: 13px; }
+  .header:has(.nav > :nth-child(8)) .hide-xs { display: none; }
+}
+
+/* Applications: the creator's own, and the owner's review. */
+textarea.input { resize: vertical; min-height: 92px; line-height: 1.5; }
+.launch-mine-signin { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; margin-bottom: 18px; }
+.launch-mine-signin p { margin: 2px 0 0; }
+.launch-mine-list { margin-bottom: 18px; }
+.launch-mine { display: flex; gap: 16px; align-items: flex-start; }
+.launch-mine + .launch-mine { border-top: 1px solid var(--line); padding-top: 16px; }
+.launch-mine > .captain-art { width: 84px; flex: none; }
+.launch-mine-text { flex: 1; min-width: 0; }
+.launch-mine-text p { margin: 6px 0 10px; overflow-wrap: anywhere; }
+:is(.launch-mine, .review) .captain-art {
+  --rank: var(--lav); border-color: rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 50% 38%, #2a2440, #14111d 74%);
+}
+.review-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.review { margin-top: 14px; }
+.review .kv { grid-template-columns: max-content minmax(0, 1fr); column-gap: 18px; }
+.review .kv dd { overflow-wrap: anywhere; }
+.review .kv code { font-size: 12px; }
+.review .launch-previews { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); margin: 12px 0; }
+.review-head { display: flex; gap: 14px; align-items: center; }
+.review-head > .captain-art { width: 64px; flex: none; }
+.review-head h2 { margin: 0; overflow-wrap: anywhere; }
+.review-decide { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; }
+.review-decide .input { flex: 1 1 220px; min-width: 0; width: auto; }
+.review-checks { padding-left: 18px; margin: 8px 0 0; }
+.review-checks li + li { margin-top: 4px; }
+@media (max-width: 520px) { .launch-mine-signin { flex-direction: column; align-items: stretch; } }
+
+/* Coming soon page. */
+.launch-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.launch-steps .card { margin-top: 0; padding: 18px; }
+.launch-steps p { margin: 0; font-size: 14.5px; }
+.launch-rules { max-width: 760px; margin: 18px auto 0; }
+.launch-rules ul { padding-left: 20px; margin: 0; }
+.launch-rules li + li { margin-top: 8px; }
+@media (max-width: 1000px) { .launch-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .launch-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; } }

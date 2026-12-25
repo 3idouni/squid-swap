@@ -1,0 +1,35 @@
+// Trident points worker (TRIDENT.md §5), live since 2026-12-16.
+//
+//   npx wrangler d1 create squid-points        -> put the id below
+//   npx wrangler d1 migrations apply squid-points --remote
+//   npx wrangler deploy
+{
+  "name": "squid-points",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-10",
+  // workers.dev stays on for pages loaded before the move to the domain.
+  "routes": [{ "pattern": "points.squidswap.trade", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "squid-points",
+      "database_id": "93383954-e31f-4dfd-bdcd-3f3d3447ce32",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Squid's LI.FI fee wallet: where a live-site quote sends Squid's 0.25%
+    // (TRIDENT.md §7). The owner still has to confirm it (LAUNCH 1.9).
+    "FEE_WALLET": "0x34F5CA825536827fa04fF563Ed2313023C2FEa12",
+    // Harbour contracts on Ink mainnet: set at the Harbour launch. Season 1
+    // starts automatically at the captain's Launched event.
+    "HOOK": "",
+    "CAPTAIN": "",
+    "MIRROR": ""
+  }
+  // Optional secret: LIFI_API_KEY (wrangler secret put LIFI_API_KEY), for
+  // LI.FI's daily token prices.
+}

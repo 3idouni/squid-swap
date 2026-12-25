@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Transaction stage: the Kraken (swaps, approvals, captains) and the ship
+   (bridge). Transforms and opacity only (GPU-friendly). All motion stops
+   under prefers-reduced-motion, leaving a static pose per phase.
+   ========================================================================== */
+.txstage { display: flex; flex-direction: column; align-items: stretch; gap: 14px; text-align: center; animation: stage-in 0.35s var(--ease-out); }
+@keyframes stage-in { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+.txstage-text { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.txstage-text .eyebrow { color: var(--money); margin: 0; }
+.txstage-title { font-size: 24px; margin: 0; }
+.txstage-summary { margin: 6px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.txstage-details { text-align: left; }
+.txstage-hash { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; align-items: center; }
+.txstage-hash code { background: var(--bg-sunken); padding: 2px 8px; border-radius: 8px; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; font-weight: 600; color: var(--text-dim); }
+.step { display: inline-flex; align-items: center; gap: 6px; }
+.step-dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 900; border: 1.5px solid var(--line-strong); color: #fff; }
+.step-dot .spin { width: 12px; height: 12px; border-width: 2px; color: var(--text); }
+.step-done { color: var(--text); }
+.step-done .step-dot { background: var(--ok); border-color: var(--ok); }
+.step-current { color: var(--text); }
+.step-current .step-dot { border-color: var(--text); }
+.step-failed { color: var(--danger); }
+.step-failed .step-dot { background: var(--danger); border-color: var(--danger); }
+
+/* ---------- Kraken ---------- */
+.kraken-stage { width: 100%; max-width: 340px; height: auto; margin: 0 auto; display: block; overflow: visible; }
+.kraken-stage * { transform-box: view-box; }
+.kraken { animation: k-enter 0.5s var(--ease-spring) both, k-bob 3.2s ease-in-out 0.5s infinite; }
+.arm-l { transform-origin: 126px 128px; }
+.arm-r { transform-origin: 194px 128px; }
+.leg { transform-origin: 160px 140px; }
+.leg-1, .leg-3 { animation: k-sway 3.4s ease-in-out infinite; }
+.leg-2, .leg-4 { animation: k-sway 3.4s ease-in-out -1.7s infinite; }
+.mouth-grin, .mouth-grr, .k-grr { opacity: 0; }
+.chest { opacity: 0; transform-origin: 160px 216px; transform: scale(0.2); }
+.k-bubbles { opacity: 0; }
+.coin { transition: opacity 0.3s; }
+.coin-from { transform-origin: 56px 146px; }
+.coin-to { transform-origin: 264px 146px; }
+
+@keyframes k-enter { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes k-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes k-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+
+/* Preparing / signing: arms reach for the coins, eyes dart to the wallet. */
+.k-prep .arm-l, .k-sign .arm-l, .k-queued .arm-l { animation: k-reach-l 1.4s ease-in-out infinite alternate; }
+.k-prep .arm-r, .k-sign .arm-r, .k-queued .arm-r { animation: k-reach-r 1.4s ease-in-out infinite alternate; }
+.k-sign .pupils, .k-queued .pupils { animation: k-look 2.6s ease-in-out infinite; }
+.k-prep .coin, .k-sign .coin, .k-queued .coin { animation: coin-hover 1.4s ease-in-out infinite alternate; }
+@keyframes k-reach-l { from { transform: rotate(4deg); } to { transform: rotate(-7deg); } }
+@keyframes k-reach-r { from { transform: rotate(-4deg); } to { transform: rotate(7deg); } }
+@keyframes k-look { 0%, 100% { transform: translate(-3px, 1px); } 45%, 55% { transform: translate(3px, 2px); } }
+@keyframes coin-hover { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+
+/* Confirming: the tentacles pass the assets across, bubbles rise. */
+.k-confirm .coin-from { animation: coin-across 1.9s ease-in-out infinite; }
+.k-confirm .coin-to { animation: coin-back 1.9s ease-in-out infinite; }
+.k-confirm .arm-l { animation: k-pass-l 1.9s ease-in-out infinite; }
+.k-confirm .arm-r { animation: k-pass-r 1.9s ease-in-out infinite; }
+.k-confirm .k-bubbles { opacity: 1; animation: k-rise 2.4s ease-in infinite; }
+@keyframes coin-across { 0%, 12% { transform: translate(0, 0); } 50% { transform: translate(104px, -158px) scale(0.75); } 88%, 100% { transform: translate(208px, 0); } }
+@keyframes coin-back { 0%, 12% { transform: translate(0, 0); } 50% { transform: translate(-104px, 58px) scale(0.75); } 88%, 100% { transform: translate(-208px, 0); } }
+@keyframes k-pass-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+@keyframes k-pass-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(16deg); } }
+@keyframes k-rise { from { transform: translateY(10px); opacity: 0; } 30% { opacity: 0.8; } to { transform: translateY(-60px); opacity: 0; } }
+
+/* Success: a hop, a grin, the chest springs open. Only on a confirmed receipt. */
+.k-success .kraken { animation: k-enter 0.5s var(--ease-spring) both, k-hop 0.55s var(--ease-out) 0.1s 2; }
+.k-success .mouth-calm { opacity: 0; }
+.k-success .mouth-grin { opacity: 1; }
+.k-success .brows { transform: translateY(-4px); }
+.k-success .brow-l { transform: rotate(-20deg); transform-origin: 138px 68px; }
+.k-success .brow-r { transform: rotate(20deg); transform-origin: 182px 68px; }
+.k-success .arm-l { animation: k-cheer-l 0.6s ease-in-out 3 alternate; }
+.k-success .arm-r { animation: k-cheer-r 0.6s ease-in-out 3 alternate; }
+.k-success .coin-from { opacity: 0.25; }
+.k-success .coin-to { animation: coin-glow 1.2s ease-out 0.2s both; }
+.k-success .chest { animation: chest-in 0.5s var(--ease-spring) 0.25s both; }
+.k-success .lid { transform-origin: 134px 188px; animation: lid-open 0.45s var(--ease-out) 0.6s both; }
+.k-success .pop { animation: coin-pop 0.9s var(--ease-out) both; }
+.k-success .pop-1 { --x: -56px; --y: -26px; animation-delay: 0.75s; }
+.k-success .pop-2 { --x: -40px; --y: -46px; animation-delay: 0.82s; }
+.k-success .pop-3 { --x: 44px; --y: -44px; animation-delay: 0.9s; }
+.k-success .pop-4 { --x: -62px; --y: -4px; animation-delay: 0.96s; }
+.k-success .pop-5 { --x: 60px; --y: -12px; animation-delay: 1.02s; }
+@keyframes k-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
+@keyframes k-cheer-l { to { transform: rotate(-28deg); } }
+@keyframes k-cheer-r { to { transform: rotate(28deg); } }
+@keyframes coin-glow { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes chest-in { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1.35); } }
+@keyframes lid-open { to { transform: rotate(-32deg) translate(-2px, -4px); } }
+@keyframes coin-pop { from { transform: translate(0, 0); opacity: 0; } 30% { opacity: 1; } to { transform: translate(var(--x), var(--y)); opacity: 1; } }
+
+/* Failure: angry brows, a scowl, a short shake. */
+.k-error .kraken { animation: k-enter 0.5s var(--ease-spring) both, k-shake 0.45s ease-in-out 0.1s 2; }
+.k-error .mouth-calm { opacity: 0; }
+.k-error .mouth-grr, .k-error .k-grr { opacity: 1; }
+.k-error .brow-l { transform: rotate(14deg); transform-origin: 138px 68px; }
+.k-error .brow-r { transform: rotate(-14deg); transform-origin: 182px 68px; }
+.k-error .pupils { transform: translateY(3px); }
+.k-error .arm-l { transform: rotate(14deg); }
+.k-error .arm-r { transform: rotate(-14deg); }
+.k-error .coin { opacity: 0.35; }
+@keyframes k-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px) rotate(-1.5deg); } 60% { transform: translateX(6px) rotate(1.5deg); } }
+
+/* ---------- Ship (bridge) ---------- */
+.ship-stage { width: 100%; height: auto; display: block; overflow: visible; }
+.ship-stage * { transform-box: view-box; }
+.ship-waves { animation: waves 3.5s linear infinite; }
+.ship-waves-2 { animation: waves 5s linear infinite reverse; }
+@keyframes waves { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+.ship { transition: transform 1.2s var(--ease-out); }
+.ship-rock { animation: rock 2.6s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes rock { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(2px); } }
+.ship-trail { stroke-dasharray: 4 6; }
+.ship-success .ship-rock { animation: rock 2.6s ease-in-out infinite, k-hop 0.55s var(--ease-out) 0.2s 2; }
+.ship-success .chest { animation: chest-in 0.5s var(--ease-spring) 0.6s both; }
+.ship-success .lid { animation: lid-open 0.45s var(--ease-out) 1s both; }
+.ship-error .ship-rock { animation: k-shake 0.45s ease-in-out 2; }
+.ship-flag { animation: flag 1.2s ease-in-out infinite alternate; }
+@keyframes flag { from { transform: skewY(-4deg); } to { transform: skewY(4deg); } }
+
+/* Compact strip for small actions (approvals, anchoring, tides…) */
+.txstrip { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: var(--bg-sunken); border: 1px solid var(--line); font-size: 13px; animation: stage-in 0.25s var(--ease-out); }
+.txstrip svg.mini { width: 34px; height: 34px; flex: none; }
+.txstrip-body { flex: 1; min-width: 0; text-align: left; }
+.txstrip-body strong { display: block; font-size: 13.5px; }
+.txstrip-done { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.txstrip-error { border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.mini-kraken { animation: k-bob 2.4s ease-in-out infinite; }
+.txstrip-error .mini-kraken { animation: k-shake 0.45s ease-in-out 2; }
+.txstrip-done .mini-kraken { animation: k-hop 0.55s var(--ease-out) 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kraken-stage *, .ship-stage *, .mini-kraken { animation: none !important; transition: none !important; }
+  .k-success .chest, .ship-success .chest { opacity: 1; transform: scale(1.35); }
+  .k-success .lid, .ship-success .lid { transform: rotate(-32deg) translate(-2px, -4px); }
+  .k-success .pop { opacity: 1; transform: translate(var(--x), var(--y)); }
+  .k-confirm .k-bubbles { opacity: 0.6; }
+}

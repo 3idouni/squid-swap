@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "squid-swap",
+  // The site behind its private lock (gate.mjs). The password is a secret:
+  //   npx wrangler secret put SITE_PASSWORD
+  // To open the site to everyone, add "SITE_PUBLIC": "yes" to "vars" and the
+  // same to points/wrangler.jsonc.
+  "main": "worker-entry.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+  "services": [{ "binding": "POINTS", "service": "squid-points" }],
+  // Server-only settings for the /api/lifi route. The API key is a secret,
+  // set once with: npx wrangler secret put LIFI_API_KEY
+  "vars": { "LIFI_INTEGRATOR": "squid-swap" },
+  "observability": { "enabled": true },
+  // The site's own domain. The workers.dev address stays on only so that
+  // next.config.ts can send its visitors to the domain.
+  "routes": [
+    { "pattern": "squidswap.trade", "custom_domain": true },
+    { "pattern": "www.squidswap.trade", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  // Per-visitor limits of /api/lifi (route.ts), counted by Cloudflare across
+  // every instance in a location.
+  "ratelimits": [
+    { "name": "GATE_LIMIT", "namespace_id": "57073005", "simple": { "limit": 10, "period": 60 } },
+    { "name": "LIFI_QUOTE_LIMIT", "namespace_id": "57073001", "simple": { "limit": 40, "period": 60 } },
+    { "name": "LIFI_READ_LIMIT", "namespace_id": "57073002", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // The mainnet test site (npm run cf:deploy:test). Vars are not inherited.
+  "env": {
+    "test": {
+      "name": "squid-swap-test",
+      "vars": { "LIFI_INTEGRATOR": "squid-swap" },
+      // Routes ARE inherited: without this the test site would take the domain.
+      "routes": [],
+      "workers_dev": true,
+      "services": [{ "binding": "POINTS", "service": "squid-points" }],
+      "ratelimits": [
+        { "name": "GATE_LIMIT", "namespace_id": "57073006", "simple": { "limit": 10, "period": 60 } },
+        { "name": "LIFI_QUOTE_LIMIT", "namespace_id": "57073003", "simple": { "limit": 40, "period": 60 } },
+        { "name": "LIFI_READ_LIMIT", "namespace_id": "57073004", "simple": { "limit": 120, "period": 60 } }
+      ]
+    }
+  }
+}

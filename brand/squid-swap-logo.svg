@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Squid Swap">
+  <g stroke="#171719" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 34c-3 2-5 6-2 9 2 2 5 0 5-3M17 36c-2 3-2 7 1 8M31 36c2 3 2 7-1 8M38 34c3 2 5 6 2 9-2 2-5 0-5-3" fill="none" stroke="#982A49"/>
+    <path d="M24 4C14 4 8 12 8 21c0 7 3 12 6 14 3 2 7 2 10 2s7 0 10-2c3-2 6-7 6-14 0-9-6-17-16-17Z" fill="#EF383D"/>
+    <path d="M14 13c2-3 5-5 9-5.5" fill="none" stroke="#F5F2C8" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="18" cy="23" rx="4" ry="4.6" fill="#F5F2C8"/>
+    <ellipse cx="30" cy="23" rx="4" ry="4.6" fill="#F5F2C8"/>
+    <circle cx="19" cy="24" r="1.8" fill="#171719" stroke="none"/>
+    <circle cx="29" cy="24" r="1.8" fill="#171719" stroke="none"/>
+    <path d="M13 18l6 2M35 18l-6 2" fill="none"/>
+    <path d="M20 31c2.5 1.6 5.5 1.6 8 0" fill="none"/>
+  </g>
+  <circle cx="24" cy="10" r="2" fill="#D58A32" stroke="#171719" stroke-width="1.4"/>
+</svg>
