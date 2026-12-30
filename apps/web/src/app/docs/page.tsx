@@ -100,11 +100,6 @@ export default function DocsPage() {
           served.
         </li>
         <li>
-          <strong>Early wallets.</strong> 10 partner wallets can buy at the 3% fee from the moment of launch, before this site
-          opens to everyone: 15 captains each, 150 in all, at the same rising price as any buyer. Their list is on-chain and
-          frozen at launch.
-        </li>
-        <li>
           The first tide opens <TideFact k="firstDelay" /> after launch, so every buyer can anchor before rewards start.
         </li>
       </ul>
